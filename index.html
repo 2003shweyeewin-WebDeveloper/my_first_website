@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Alternative CDN: cdnjs -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+<link rel="stylesheet" href="style.css?v=1.4">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Place this inside your <head> tag BEFORE your custom script -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+    (function() {
+      emailjs.init({ publicKey: "zk5UKAruA1g16AE14" }); // <--- PUT PUBLIC KEY HERE
+    })();
+    </script>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="brand">
+            <div class="list-group">
+                <div class="list-group-item"></div>
+                <div class="list-group-item  brandX"><a href="#home" id="home-btn"><span class="material-symbols-outlined">home</span><span class="span-text">Home</span></a></div>
+                <div class="list-group-item  brandX"><a href="#person" id="person-btn"><span class="material-symbols-outlined">person</span><span class="span-text">About</span></a></div>
+                <div class="list-group-item  brandX"><a href="#project" id="project-btn"><span class="material-symbols-outlined">assignment</span><span class="span-text">Projects</span></a></div>
+                <div class="list-group-item  brandX"><a href="#contact" id="contact-btn"><span class="material-symbols-outlined">Phone</span><span class="span-text">Contact</span></a></div>
+            </div>
+        </div>
+        
+        <div class="text">
+            <div id="header">
+                <div id="header-text" class="header-visible">Welcome to Shwe Yee Win's portfolio website!</div> 
+            </div>
+
+            <div id="home">
+                <div class="home">
+                    <p>Shwe Yee Win — Full-Stack Web Developer Intern (PHP, Laravel & JavaScript)
+
+                        Hi, I’m Shwe Yee Win, an aspiring full-stack web developer seeking an internship opportunity where I can contribute to real-world projects and keep growing as an engineer. I have hands-on practice building web applications with PHP, Laravel, and JavaScript, along with Bootstrap and Tailwind CSS.
+
+                        Through my personal and coursework projects, I’ve built a hotel reservation website, and a event management system. I can also communicate in Japanese (JLPT N2), English (Upper-Intermediate), and Burmese, which helps me collaborate smoothly with diverse teams.
+
+                        Feel free to explore my education, achievements, projects, and contact details below. I’d love to connect and learn with your team!</p>
+                </div>
+            </div>
+
+
+
+
+
+            <div id="person">
+                <div class="body">
+                  <h3>Education</h3>
+                  <p>BSc (Hons) in Computer Science — University of Yangon (Expected Graduation: 2027)
+                    </p>
+                    <h3>Achievements & Certifications</h3>
+
+                    <p>POSCO Scholarship Recipient (2026)</p>
+
+                    <p>JLPT N2 Certified — Japanese-Language Proficiency Test (2026)</p>
+
+                    JLPT N3 Certified — Japanese-Language Proficiency Test (2025)</p>
+
+                    Certificate in Professional Web Developer Course — Fairway Technology</p>
+                    <p>Essential Skills for a Business Career — SFU University</p>
+
+                    <h3>Skills</h3>
+                    <div class="box">
+                    <canvas id="paint"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div id="project">
+                       
+<section class="projects-section">
+
+    <h1>My Projects</h1>
+
+    <p class="intro">
+        Here are some academic projects
+        I have worked on with my team.
+    </p>
+
+    <div class="project-container">
+
+
+        <div class="project-card">
+
+            <img src="campus.jpg"
+                 alt="University event management">
+
+            <div class="project-content">
+
+                <span class="project-type">
+                    Academic Group Project
+                </span>
+
+                <h2>University event management system</h2>
+
+                <p>
+                    An event management website to inform students upcoming events,
+                    training and festival according to their interest through email.It also
+                    includes community group chat to share their experiences
+                </p>
+
+                <h4>Technologies</h4>
+
+                <div class="tech">
+                    <span>PHP</span>
+                    <span>Laravel</span>
+                    <span>JavaScript</span>
+                    <span>MySQL</span>
+                </div>
+
+                <p class="role">
+                    <strong>My Role:</strong>
+                    [Testing and requirement analysis]
+                </p>
+
+                
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+                    
+            </div>
+            <div id="contact">
+                
+                <h2>Send me a message</h2>
+                <form id="contact-form">
+                <div class="mb-3">
+                <label for="user_name" class="mb-3">Name:</label><br>
+                <input placeholder="Your name" class="form-control" type="text" id="user_name" name="name" required>
+                </div>
+
+                <div class="mb-3">
+                <label for="user_email" class="mb-3">Email:</label><br>
+                <input placeholder="Your email" class="form-control" type="email" id="user_email" name="email" required>
+                </div>
+
+                <div class="mb-4">
+                <label placeholder="Write your message here..." for="message" class="mb-3">Message:</label><br>
+                <textarea placeholder="Write your email here..." class="form-control" id="message" name="message" rows="4" required></textarea>
+                </div>
+
+              <button style="width:100%" type="submit">Send Message</button>
+                </form>
+
+            <p id="form-status"></p>
+            </div>       
+    </div>
+   
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            const header=document.getElementById("header-text");
+
+            setTimeout(() => {
+                header.classList.remove("header-visible");
+                 header.classList.add("header-static");
+            }, 100);
+        })
+        document.addEventListener('DOMContentLoaded',()=>{
+            const $brands=document.querySelectorAll(".list-group-item");
+            $brands.forEach(($brand,index)=>{
+                setTimeout(() => {
+                $brand.classList.remove("brandX");
+                $brand.classList.add("stop");
+            }, 100+(100*index));
+            })
+        })
+        const paint=document.getElementById("paint").getContext('2d');
+            new Chart(paint,{
+              type:'line',
+              data:{
+              labels:['PHP','Laravel','Java script','Bootstrap','tailwind','SQL'],
+              datasets:[{
+              label:'Profeciency level(%)',
+              data:[70,85,75,80,60,70],
+              backgroundColor:'darkBlue',
+              borderColor:'black',
+              borderWidth:2,
+              }]},
+              options:{
+              scales:{
+                    r:{
+                      suggestedMax:100,
+                      suggestedMin:0,
+                    }
+              }
+            }
+            })
+            document.getElementById('person-btn').addEventListener('click',(e)=>{
+                e.preventDefault();
+                document.getElementById('home').classList.add('hidden');
+                document.getElementById('person').classList.add('active');
+            })
+             document.getElementById('project-btn').addEventListener('click',(e)=>{
+                e.preventDefault();
+                document.getElementById('home').classList.add('hidden');
+                document.getElementById('person').classList.remove('active');
+                document.getElementById('project').classList.add('active');
+                document.getElementById('contact').classList.remove('active');
+            })
+            document.getElementById('contact-btn').addEventListener('click',(e)=>{
+                e.preventDefault();
+                document.getElementById('home').classList.add('hidden');
+                document.getElementById('person').classList.remove('active');
+                document.getElementById('project').classList.remove('active');
+                document.getElementById('contact').classList.add('active');
+            })
+            document.getElementById('home-btn').addEventListener('click',(e)=>{
+                e.preventDefault();
+                document.getElementById('home').classList.remove('hidden');
+                document.getElementById('person').classList.remove('active');
+                document.getElementById('project').classList.remove('active');
+                document.getElementById('contact').classList.remove('active');
+            })
+            const form = document.getElementById('contact-form');
+    const statusText = document.getElementById('form-status');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      statusText.innerText = "Sending...";
+
+      // Replace service_id and template_id with your own
+      emailjs.sendForm('service_jizrc1t', 'template_c11xcuq', this,'zk5UKAruA1g16AE14')
+        .then(() => {
+          statusText.innerText = "Message sent successfully!";
+          form.reset();
+        }, (error) => {
+          statusText.innerText = "Failed to send message: " + JSON.stringify(error);
+        });
+    });
+    
+    </script>
+</body>
+</html>
